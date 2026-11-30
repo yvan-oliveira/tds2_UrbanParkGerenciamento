@@ -1,4 +1,5 @@
-﻿using System;
+﻿using backUrbanPark.Model.DTO;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -14,6 +15,7 @@ namespace frmUrbanPark
     {
         private string _numVaga;
         private int _idvaga;
+        private DadosSaidaVeiculo? dadosVeiculo = null;
 
         public frm_RegistrarSaida()
         {
@@ -25,10 +27,22 @@ namespace frmUrbanPark
             this._numVaga = numVaga;
             this._idvaga = idvaga;
         }
-
         private void frm_RegistrarSaida_Load(object sender, EventArgs e)
+        {
+            lbl_Vaga.Text = _numVaga;
+            
+        }
+
+        private void btn_BuscarPorPlaca_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+
+        private void msk_Placaveiculo_KeyDown(object sender, KeyEventArgs e)
         {
 
         }
+
     }
 }

@@ -185,6 +185,7 @@
             btn_BuscarPorPlaca.TabIndex = 8;
             btn_BuscarPorPlaca.Text = "Buscar por Placa";
             btn_BuscarPorPlaca.UseVisualStyleBackColor = false;
+            btn_BuscarPorPlaca.Click += btn_BuscarPorPlaca_Click;
             // 
             // imgIconePesquisa
             // 
@@ -201,6 +202,7 @@
             msk_Placaveiculo.Name = "msk_Placaveiculo";
             msk_Placaveiculo.Size = new Size(241, 29);
             msk_Placaveiculo.TabIndex = 7;
+            msk_Placaveiculo.KeyDown += msk_Placaveiculo_KeyDown;
             // 
             // lbl_PlacaVeiculo
             // 
@@ -332,6 +334,7 @@
             // 
             dtp_InfoHrSaida.CalendarFont = new Font("Segoe UI", 12F);
             dtp_InfoHrSaida.CustomFormat = "HH:mm";
+            dtp_InfoHrSaida.Enabled = false;
             dtp_InfoHrSaida.Font = new Font("Segoe UI", 12F);
             dtp_InfoHrSaida.Format = DateTimePickerFormat.Custom;
             dtp_InfoHrSaida.Location = new Point(363, 104);
@@ -354,6 +357,7 @@
             // dtp_InfoDtSaida
             // 
             dtp_InfoDtSaida.CalendarFont = new Font("Segoe UI", 12F);
+            dtp_InfoDtSaida.Enabled = false;
             dtp_InfoDtSaida.Font = new Font("Segoe UI", 12F);
             dtp_InfoDtSaida.Format = DateTimePickerFormat.Short;
             dtp_InfoDtSaida.Location = new Point(117, 102);
@@ -525,6 +529,7 @@
             Controls.Add(pnl_Cabecalho);
             Controls.Add(grp_DadosVeiculo);
             Controls.Add(grp_BuscarVeiculo);
+            FormBorderStyle = FormBorderStyle.None;
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "frm_RegistrarSaida";
             StartPosition = FormStartPosition.CenterScreen;

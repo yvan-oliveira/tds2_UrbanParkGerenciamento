@@ -167,6 +167,7 @@
             msk_Placaveiculo.Name = "msk_Placaveiculo";
             msk_Placaveiculo.Size = new Size(241, 29);
             msk_Placaveiculo.TabIndex = 1;
+            msk_Placaveiculo.KeyDown += msk_Placaveiculo_KeyDown;
             // 
             // btn_BuscarPorPlaca
             // 
@@ -287,6 +288,7 @@
             // 
             dtp_InfoHrEntrada.CalendarFont = new Font("Segoe UI", 12F);
             dtp_InfoHrEntrada.CustomFormat = "HH:mm";
+            dtp_InfoHrEntrada.Enabled = false;
             dtp_InfoHrEntrada.Font = new Font("Segoe UI", 12F);
             dtp_InfoHrEntrada.Format = DateTimePickerFormat.Custom;
             dtp_InfoHrEntrada.Location = new Point(185, 118);
@@ -298,6 +300,7 @@
             // dtp_InfoDtEntrada
             // 
             dtp_InfoDtEntrada.CalendarFont = new Font("Segoe UI", 12F);
+            dtp_InfoDtEntrada.Enabled = false;
             dtp_InfoDtEntrada.Font = new Font("Segoe UI", 12F);
             dtp_InfoDtEntrada.Format = DateTimePickerFormat.Short;
             dtp_InfoDtEntrada.Location = new Point(185, 72);
@@ -400,6 +403,7 @@
             btn_RegistrarEntrada.TabIndex = 2;
             btn_RegistrarEntrada.Text = "         Registrar Entrada";
             btn_RegistrarEntrada.UseVisualStyleBackColor = false;
+            btn_RegistrarEntrada.Click += btn_RegistrarEntrada_Click;
             // 
             // imgIconeConfirmar
             // 
@@ -425,6 +429,7 @@
             Controls.Add(grp_Movimentacao);
             Controls.Add(grp_BuscarVeiculo);
             Controls.Add(pnl_Cabecalho);
+            FormBorderStyle = FormBorderStyle.None;
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "frm_RegistrarEntrada";
             StartPosition = FormStartPosition.CenterScreen;

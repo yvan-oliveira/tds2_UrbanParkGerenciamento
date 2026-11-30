@@ -58,18 +58,35 @@ namespace UrbanParkGerenciamento
         public void cardVaga_Click(object sender, EventArgs e)
         {
             ctr_StatusVagas cardSelecionado = (ctr_StatusVagas)sender;
+            this.Hide(); 
 
             if (cardSelecionado.StatusVaga == EStatusVagas.Livre)
             {
-                frm_RegistrarEntrada frmEntrada = new frm_RegistrarEntrada(cardSelecionado.NumeroVaga, cardSelecionado.IdVaga);
+                frm_RegistrarEntrada frmRegistrarEntrada = new frm_RegistrarEntrada(cardSelecionado.NumeroVaga, cardSelecionado.IdVaga);
 
-                frmEntrada.ShowDialog();
+                var form = frmRegistrarEntrada.ShowDialog();
+
+                // Só recarrega os cards se a entrada foi realmente registrada
+                if (form == DialogResult.OK)
+                {
+                    CarregarDadosEMontarVisualizacao();
+                    this.Show();
+
+                }
+                else if (form == DialogResult.Cancel) 
+                {
+                    this.Show();
+                }
             }
             else
             {
-                frm_RegistrarSaida frmSaida = new frm_RegistrarSaida(cardSelecionado.NumeroVaga, cardSelecionado.IdVaga);
-
-                frmSaida.ShowDialog();
+                frm_RegistrarSaida frmRegistrarSaida = new frm_RegistrarSaida();
+                // Já deixa preparado para fazer o mesmo na tela de saída
+                this.Hide();
+                if (frmRegistrarSaida.ShowDialog() == DialogResult.OK)
+                {
+                    CarregarDadosEMontarVisualizacao();
+                }
             }
         }
     }
