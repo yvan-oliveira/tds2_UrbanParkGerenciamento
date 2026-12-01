@@ -163,7 +163,7 @@
             // 
             msk_Placaveiculo.BorderStyle = BorderStyle.FixedSingle;
             msk_Placaveiculo.Location = new Point(152, 47);
-            msk_Placaveiculo.Mask = "aaaaaaa";
+            msk_Placaveiculo.Mask = "AAAAAAA";
             msk_Placaveiculo.Name = "msk_Placaveiculo";
             msk_Placaveiculo.Size = new Size(241, 29);
             msk_Placaveiculo.TabIndex = 1;
@@ -230,18 +230,18 @@
             // txt_CorModelo
             // 
             txt_CorModelo.BorderStyle = BorderStyle.FixedSingle;
-            txt_CorModelo.Enabled = false;
             txt_CorModelo.Location = new Point(150, 93);
             txt_CorModelo.Name = "txt_CorModelo";
+            txt_CorModelo.ReadOnly = true;
             txt_CorModelo.Size = new Size(241, 29);
             txt_CorModelo.TabIndex = 5;
             // 
             // txt_NomeCliente
             // 
             txt_NomeCliente.BorderStyle = BorderStyle.FixedSingle;
-            txt_NomeCliente.Enabled = false;
             txt_NomeCliente.Location = new Point(150, 40);
             txt_NomeCliente.Name = "txt_NomeCliente";
+            txt_NomeCliente.ReadOnly = true;
             txt_NomeCliente.Size = new Size(241, 29);
             txt_NomeCliente.TabIndex = 4;
             // 
@@ -333,9 +333,9 @@
             // txt_VagaSelecionada
             // 
             txt_VagaSelecionada.BorderStyle = BorderStyle.FixedSingle;
-            txt_VagaSelecionada.Enabled = false;
             txt_VagaSelecionada.Location = new Point(185, 34);
             txt_VagaSelecionada.Name = "txt_VagaSelecionada";
+            txt_VagaSelecionada.ReadOnly = true;
             txt_VagaSelecionada.Size = new Size(196, 29);
             txt_VagaSelecionada.TabIndex = 6;
             // 
