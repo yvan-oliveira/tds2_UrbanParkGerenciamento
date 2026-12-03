@@ -50,6 +50,7 @@
             btn_RegistrarSaida = new Button();
             imgIconeConfirmar = new ImageList(components);
             grp_Movimentacao = new GroupBox();
+            btn_AtualizarDtHora = new Button();
             dtp_InfoHrSaida = new DateTimePicker();
             lbl_HoraSaida = new Label();
             dtp_InfoDtSaida = new DateTimePicker();
@@ -124,6 +125,7 @@
             txt_NumeroVaga.ReadOnly = true;
             txt_NumeroVaga.Size = new Size(60, 29);
             txt_NumeroVaga.TabIndex = 7;
+            txt_NumeroVaga.TextAlign = HorizontalAlignment.Center;
             // 
             // lbl_Vaga
             // 
@@ -268,7 +270,7 @@
             btn_RegistrarSaida.ImageAlign = ContentAlignment.MiddleLeft;
             btn_RegistrarSaida.ImageIndex = 0;
             btn_RegistrarSaida.ImageList = imgIconeConfirmar;
-            btn_RegistrarSaida.Location = new Point(579, 483);
+            btn_RegistrarSaida.Location = new Point(579, 507);
             btn_RegistrarSaida.Name = "btn_RegistrarSaida";
             btn_RegistrarSaida.Size = new Size(197, 33);
             btn_RegistrarSaida.TabIndex = 2;
@@ -285,6 +287,7 @@
             // 
             // grp_Movimentacao
             // 
+            grp_Movimentacao.Controls.Add(btn_AtualizarDtHora);
             grp_Movimentacao.Controls.Add(dtp_InfoHrSaida);
             grp_Movimentacao.Controls.Add(lbl_HoraSaida);
             grp_Movimentacao.Controls.Add(dtp_InfoDtSaida);
@@ -295,10 +298,21 @@
             grp_Movimentacao.ForeColor = SystemColors.HotTrack;
             grp_Movimentacao.Location = new Point(434, 116);
             grp_Movimentacao.Name = "grp_Movimentacao";
-            grp_Movimentacao.Size = new Size(499, 163);
+            grp_Movimentacao.Size = new Size(499, 193);
             grp_Movimentacao.TabIndex = 7;
             grp_Movimentacao.TabStop = false;
             grp_Movimentacao.Text = "Movimentação";
+            // 
+            // btn_AtualizarDtHora
+            // 
+            btn_AtualizarDtHora.ForeColor = SystemColors.ControlText;
+            btn_AtualizarDtHora.Location = new Point(362, 145);
+            btn_AtualizarDtHora.Name = "btn_AtualizarDtHora";
+            btn_AtualizarDtHora.Size = new Size(104, 29);
+            btn_AtualizarDtHora.TabIndex = 17;
+            btn_AtualizarDtHora.Text = "Atualizar";
+            btn_AtualizarDtHora.UseVisualStyleBackColor = true;
+            btn_AtualizarDtHora.Click += btn_AtualizarDtHora_Click;
             // 
             // dtp_InfoHrSaida
             // 
@@ -306,7 +320,7 @@
             dtp_InfoHrSaida.CustomFormat = "HH:mm";
             dtp_InfoHrSaida.Font = new Font("Segoe UI", 12F);
             dtp_InfoHrSaida.Format = DateTimePickerFormat.Custom;
-            dtp_InfoHrSaida.Location = new Point(363, 104);
+            dtp_InfoHrSaida.Location = new Point(205, 145);
             dtp_InfoHrSaida.Name = "dtp_InfoHrSaida";
             dtp_InfoHrSaida.ShowUpDown = true;
             dtp_InfoHrSaida.Size = new Size(104, 29);
@@ -317,7 +331,7 @@
             lbl_HoraSaida.AutoSize = true;
             lbl_HoraSaida.Font = new Font("Segoe UI Semilight", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lbl_HoraSaida.ForeColor = Color.Black;
-            lbl_HoraSaida.Location = new Point(247, 108);
+            lbl_HoraSaida.Location = new Point(28, 152);
             lbl_HoraSaida.Name = "lbl_HoraSaida";
             lbl_HoraSaida.Size = new Size(109, 21);
             lbl_HoraSaida.TabIndex = 12;
@@ -328,9 +342,9 @@
             dtp_InfoDtSaida.CalendarFont = new Font("Segoe UI", 12F);
             dtp_InfoDtSaida.Font = new Font("Segoe UI", 12F);
             dtp_InfoDtSaida.Format = DateTimePickerFormat.Short;
-            dtp_InfoDtSaida.Location = new Point(117, 102);
+            dtp_InfoDtSaida.Location = new Point(205, 96);
             dtp_InfoDtSaida.Name = "dtp_InfoDtSaida";
-            dtp_InfoDtSaida.Size = new Size(104, 29);
+            dtp_InfoDtSaida.Size = new Size(262, 29);
             dtp_InfoDtSaida.TabIndex = 11;
             // 
             // txt_DtHoraEntrada
@@ -350,7 +364,7 @@
             lbl_DataSaida.AutoSize = true;
             lbl_DataSaida.Font = new Font("Segoe UI Semilight", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lbl_DataSaida.ForeColor = Color.Black;
-            lbl_DataSaida.Location = new Point(24, 108);
+            lbl_DataSaida.Location = new Point(24, 102);
             lbl_DataSaida.Name = "lbl_DataSaida";
             lbl_DataSaida.Size = new Size(87, 21);
             lbl_DataSaida.TabIndex = 2;
@@ -396,7 +410,7 @@
             grpCalculo.Controls.Add(lblTarifaVigente);
             grpCalculo.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             grpCalculo.ForeColor = SystemColors.HotTrack;
-            grpCalculo.Location = new Point(436, 291);
+            grpCalculo.Location = new Point(436, 315);
             grpCalculo.Name = "grpCalculo";
             grpCalculo.Size = new Size(497, 172);
             grpCalculo.TabIndex = 15;
@@ -464,7 +478,7 @@
             btn_Cancelar.ImageAlign = ContentAlignment.MiddleLeft;
             btn_Cancelar.ImageIndex = 0;
             btn_Cancelar.ImageList = imgIconeCancelar;
-            btn_Cancelar.Location = new Point(803, 483);
+            btn_Cancelar.Location = new Point(803, 507);
             btn_Cancelar.Name = "btn_Cancelar";
             btn_Cancelar.Size = new Size(130, 33);
             btn_Cancelar.TabIndex = 16;
@@ -490,7 +504,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(945, 533);
+            ClientSize = new Size(945, 549);
             Controls.Add(btn_Cancelar);
             Controls.Add(btn_RegistrarSaida);
             Controls.Add(grpCalculo);
@@ -554,5 +568,6 @@
         private ImageList imgIconeCancelar;
         private ImageList imageList1;
         private ImageList imgIconePesquisa;
+        private Button btn_AtualizarDtHora;
     }
 }

@@ -1,5 +1,7 @@
-﻿using backUrbanPark.Model.DTO;
+﻿using backUrbanPark.Model;
+using backUrbanPark.Model.DTO;
 using backUrbanPark.Repository;
+using backUrbanPark.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -16,7 +18,7 @@ namespace frmUrbanPark
     {
         private string _numVaga;
         private int _idvaga;
-        private DadosSaidaVeiculo? dadosVeiculo = null;
+        private DadosSaidaVeiculo? dadosSaida = null;
 
         public frm_RegistrarSaida()
         {
@@ -31,27 +33,38 @@ namespace frmUrbanPark
 
         private void frm_RegistrarSaida_Load(object sender, EventArgs e)
         {
-            dadosVeiculo = SaidaVeiculoRepository.BuscarMovimentacaoAbertaPorIdVaga(_idvaga);
+            dadosSaida = SaidaVeiculoRepository.BuscarMovimentacaoAbertaPorIdVaga(_idvaga);
 
-            if (dadosVeiculo == null)
+            if (dadosSaida == null)
             {
                 MessageBox.Show($"Não foi possível localizar a movimentação aberta para a vaga número{_numVaga}.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                
+
                 this.DialogResult = DialogResult.Cancel;
                 this.Close();
-                
+
                 return;
             }
 
             txt_NumeroVaga.Text = _numVaga;
-            txt_NomeCliente.Text = dadosVeiculo.NomeCliente;
-            txt_CorModelo.Text = $"{dadosVeiculo.Cor} / {dadosVeiculo.Modelo}";
-            msk_Placaveiculo.Text = dadosVeiculo.Placa;
-            txt_DtHoraEntrada.Text = dadosVeiculo.DataHoraEntrada.ToString("dd/MM/yyyy HH:mm:ss");
+            txt_NomeCliente.Text = dadosSaida.NomeCliente;
+            txt_CorModelo.Text = $"{dadosSaida.Cor} / {dadosSaida.Modelo}";
+            msk_Placaveiculo.Text = dadosSaida.Placa;
+            txt_DtHoraEntrada.Text = dadosSaida.DataHoraEntrada.ToString("dd/MM/yyyy HH:mm:ss");
 
-            dtp_InfoDtSaida.Value = DateTime.Now.Date;
-            dtp_InfoHrSaida.Value = DateTime.Today.AddHours(DateTime.Now.Hour).AddMinutes(DateTime.Now.Minute);
+            AtualizarHoraSaida();
 
+
+            DateTime dataHoraSaida = dtp_InfoDtSaida.Value
+                .AddHours(dtp_InfoHrSaida.Value.Hour)
+                .AddMinutes(dtp_InfoHrSaida.Value.Minute)
+                .AddSeconds(dtp_InfoDtSaida.Value.Second);
+
+            CalularDiferencaEmHoras(dadosSaida.DataHoraEntrada, dataHoraSaida);
+        }
+
+        private void btn_AtualizarDtHora_Click(object sender, EventArgs e)
+        {
+            AtualizarHoraSaida();
         }
 
         private void btn_RegistrarSaida_Click(object sender, EventArgs e)
@@ -63,6 +76,43 @@ namespace frmUrbanPark
         {
             this.DialogResult = DialogResult.Cancel;
             this.Close();
+        }
+
+        private void AtualizarHoraSaida()
+        {
+            dtp_InfoDtSaida.Value = DateTime.Now.Date;
+            dtp_InfoHrSaida.Value = DateTime.Today.AddHours(DateTime.Now.Hour).AddMinutes(DateTime.Now.Minute);
+        }
+
+        private void CalularDiferencaEmHoras(DateTime hInicio, DateTime hFim)
+        {
+            TimeSpan diferenca = hFim - hInicio;
+
+            
+            
+            int qtdHoras = diferenca.Hours;
+            int qtdMinutos = diferenca.Minutes;
+            int qtdDias = qtdHoras / 24;
+
+            if (qtdHoras < 0 || qtdMinutos < 0)
+            {
+                MessageBox.Show("A data e hora de saída não podem ser anteriores à data e hora de entrada.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            decimal valorPagamento = TarifaService.CalcularPagameto(qtdDias, qtdHoras, qtdMinutos);
+            MessageBox.Show(valorPagamento.ToString());
+
+            if (qtdHoras >= 24)
+            {
+                qtdHoras = qtdHoras % 24;
+                string mensagemDia = qtdDias == 1 ? "dia" : "dias";
+                txt_InfoTempoPermanencia.Text = $" {qtdDias:D2} {mensagemDia}, {qtdHoras:D2} horas e {qtdMinutos:D2} minutos";
+            }
+            else
+            {
+                txt_InfoTempoPermanencia.Text = $"{qtdHoras:D2} horas e {qtdMinutos:D2} minutos";
+            }
         }
     }
 }
