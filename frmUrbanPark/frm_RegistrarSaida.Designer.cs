@@ -440,14 +440,14 @@
             // 
             // lbl_ValorAPagar
             // 
-            lbl_ValorAPagar.AutoSize = true;
             lbl_ValorAPagar.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
             lbl_ValorAPagar.ForeColor = Color.DarkGreen;
-            lbl_ValorAPagar.Location = new Point(361, 5);
+            lbl_ValorAPagar.Location = new Point(274, 5);
             lbl_ValorAPagar.Name = "lbl_ValorAPagar";
-            lbl_ValorAPagar.Size = new Size(100, 32);
+            lbl_ValorAPagar.Size = new Size(187, 32);
             lbl_ValorAPagar.TabIndex = 17;
             lbl_ValorAPagar.Text = "R$ 0,00";
+            lbl_ValorAPagar.TextAlign = ContentAlignment.TopRight;
             // 
             // txt_InfoTarifa
             // 
