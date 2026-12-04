@@ -1,7 +1,5 @@
-﻿using backUrbanPark;
-using backUrbanPark.Model;
+﻿using backUrbanPark.Model;
 using backUrbanPark.Repository;
-using frmUrbanPark;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,18 +9,22 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using UrbanParkGerenciamento;
 using UrbanParkGerenciamento.Parts;
 
-namespace UrbanParkGerenciamento
+namespace frmUrbanPark.Parts
 {
-    public partial class frm_ListVagas : Form
+    public partial class ctr_ListarVagas : ctr_Base
     {
-        public frm_ListVagas()
+        public override string Titulo => "Mapa de Vagas";
+        public override string Subtitulo => "Visão geral de ocupação do pátio.";
+
+        public ctr_ListarVagas()
         {
             InitializeComponent();
         }
 
-        private void frm_ListVagas_Load(object sender, EventArgs e)
+        private void ctr_ListarVagas_Load(object sender, EventArgs e)
         {
             CarregarDadosEMontarVisualizacao();
         }
@@ -58,11 +60,11 @@ namespace UrbanParkGerenciamento
         public void cardVaga_Click(object sender, EventArgs e)
         {
             ctr_StatusVagas cardSelecionado = (ctr_StatusVagas)sender;
-            this.Hide(); 
+            this.Hide();
 
             if (cardSelecionado.StatusVaga == EStatusVagas.Livre)
             {
-                frm_RegistrarEntrada frmRegistrarEntrada = new frm_RegistrarEntrada(cardSelecionado.NumeroVaga, cardSelecionado.IdVaga);
+               /* ctr_RegistrarEntrada frmRegistrarEntrada = new ctr_RegistrarEntrada(cardSelecionado.NumeroVaga, cardSelecionado.IdVaga);
 
                 var formEntrada = frmRegistrarEntrada.ShowDialog();
 
@@ -73,14 +75,14 @@ namespace UrbanParkGerenciamento
                     this.Show();
 
                 }
-                else if (formEntrada == DialogResult.Cancel) 
+                else if (formEntrada == DialogResult.Cancel)
                 {
                     this.Show();
-                }
+                }*/
             }
             else
             {
-                frm_RegistrarSaida frmRegistrarSaida = new frm_RegistrarSaida(cardSelecionado.NumeroVaga, cardSelecionado.IdVaga);
+               /* ctr_RegistrarSaida frmRegistrarSaida = new ctr_RegistrarSaida(cardSelecionado.NumeroVaga, cardSelecionado.IdVaga);
 
                 var formEntrada = frmRegistrarSaida.ShowDialog();
                 // Já deixa preparado para fazer o mesmo na tela de saída;
@@ -92,7 +94,7 @@ namespace UrbanParkGerenciamento
                 else if (formEntrada == DialogResult.Cancel)
                 {
                     this.Show();
-                }
+                }*/
             }
         }
     }

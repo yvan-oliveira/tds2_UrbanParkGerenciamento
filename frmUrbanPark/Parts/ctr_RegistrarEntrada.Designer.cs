@@ -1,16 +1,16 @@
-﻿namespace UrbanParkGerenciamento
+﻿namespace frmUrbanPark.Parts
 {
-    partial class frm_RegistrarEntrada
+    partial class ctr_RegistrarEntrada
     {
-        /// <summary>
-        ///  Required designer variable.
+        /// <summary> 
+        /// Variável de designer necessária.
         /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        ///  Clean up any resources being used.
+        /// <summary> 
+        /// Limpar os recursos que estão sendo usados.
         /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        /// <param name="disposing">true se for necessário descartar os recursos gerenciados; caso contrário, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,29 +20,21 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
+        #region Código gerado pelo Designer de Componentes
 
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
+        /// <summary> 
+        /// Método necessário para suporte ao Designer - não modifique 
+        /// o conteúdo deste método com o editor de código.
         /// </summary>
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frm_RegistrarEntrada));
-            pnl_Cabecalho = new Panel();
-            panel4 = new Panel();
-            panel1 = new Panel();
-            label1 = new Label();
-            lbl_Subtitulo = new Label();
-            lbl_Titulo = new Label();
-            pic_Logo = new PictureBox();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ctr_RegistrarEntrada));
             grp_BuscarVeiculo = new GroupBox();
             msk_Placaveiculo = new MaskedTextBox();
             btn_BuscarPorPlaca = new Button();
             imgIconePesquisa = new ImageList(components);
             lbl_PlacaVeiculo = new Label();
-            imgIconeCancelar = new ImageList(components);
             grp_DadosVeiculo = new GroupBox();
             txt_CorModelo = new TextBox();
             txt_NomeCliente = new TextBox();
@@ -58,92 +50,15 @@
             panel2 = new Panel();
             panel3 = new Panel();
             btn_Cancelar = new Button();
+            imgIconeCancelar = new ImageList(components);
             btn_RegistrarEntrada = new Button();
             imgIconeConfirmar = new ImageList(components);
-            imageList1 = new ImageList(components);
-            pnl_Cabecalho.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pic_Logo).BeginInit();
             grp_BuscarVeiculo.SuspendLayout();
             grp_DadosVeiculo.SuspendLayout();
             grp_Movimentacao.SuspendLayout();
             panel2.SuspendLayout();
             panel3.SuspendLayout();
             SuspendLayout();
-            // 
-            // pnl_Cabecalho
-            // 
-            pnl_Cabecalho.BackColor = SystemColors.HotTrack;
-            pnl_Cabecalho.Controls.Add(panel4);
-            pnl_Cabecalho.Controls.Add(panel1);
-            pnl_Cabecalho.Controls.Add(label1);
-            pnl_Cabecalho.Controls.Add(lbl_Subtitulo);
-            pnl_Cabecalho.Controls.Add(lbl_Titulo);
-            pnl_Cabecalho.Controls.Add(pic_Logo);
-            pnl_Cabecalho.Dock = DockStyle.Top;
-            pnl_Cabecalho.ForeColor = SystemColors.HighlightText;
-            pnl_Cabecalho.Location = new Point(0, 0);
-            pnl_Cabecalho.Name = "pnl_Cabecalho";
-            pnl_Cabecalho.Size = new Size(892, 100);
-            pnl_Cabecalho.TabIndex = 0;
-            // 
-            // panel4
-            // 
-            panel4.BackColor = Color.White;
-            panel4.Location = new Point(154, 17);
-            panel4.Name = "panel4";
-            panel4.Size = new Size(1, 65);
-            panel4.TabIndex = 0;
-            // 
-            // panel1
-            // 
-            panel1.BackColor = Color.White;
-            panel1.Location = new Point(428, 17);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(1, 65);
-            panel1.TabIndex = 2;
-            // 
-            // label1
-            // 
-            label1.BackColor = Color.Transparent;
-            label1.Font = new Font("Segoe Fluent Icons", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.ForeColor = Color.White;
-            label1.Location = new Point(451, 52);
-            label1.Name = "label1";
-            label1.Size = new Size(351, 28);
-            label1.TabIndex = 4;
-            label1.Text = "Inicia a movimentação do veículo no estacionado.";
-            // 
-            // lbl_Subtitulo
-            // 
-            lbl_Subtitulo.BackColor = Color.Transparent;
-            lbl_Subtitulo.Font = new Font("Segoe Fluent Icons", 27.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lbl_Subtitulo.ForeColor = Color.White;
-            lbl_Subtitulo.Location = new Point(445, 10);
-            lbl_Subtitulo.Name = "lbl_Subtitulo";
-            lbl_Subtitulo.Size = new Size(238, 49);
-            lbl_Subtitulo.TabIndex = 3;
-            lbl_Subtitulo.Text = "Registrar Entrada";
-            // 
-            // lbl_Titulo
-            // 
-            lbl_Titulo.BackColor = Color.Transparent;
-            lbl_Titulo.Font = new Font("Segoe Fluent Icons", 45.75F, FontStyle.Bold);
-            lbl_Titulo.ForeColor = Color.White;
-            lbl_Titulo.Location = new Point(166, 5);
-            lbl_Titulo.Name = "lbl_Titulo";
-            lbl_Titulo.Size = new Size(259, 88);
-            lbl_Titulo.TabIndex = 1;
-            lbl_Titulo.Text = "UrbanPark";
-            // 
-            // pic_Logo
-            // 
-            pic_Logo.Image = frmUrbanPark.Properties.Resources.logo;
-            pic_Logo.Location = new Point(38, 13);
-            pic_Logo.Name = "pic_Logo";
-            pic_Logo.Size = new Size(100, 73);
-            pic_Logo.SizeMode = PictureBoxSizeMode.StretchImage;
-            pic_Logo.TabIndex = 0;
-            pic_Logo.TabStop = false;
             // 
             // grp_BuscarVeiculo
             // 
@@ -152,9 +67,9 @@
             grp_BuscarVeiculo.Controls.Add(lbl_PlacaVeiculo);
             grp_BuscarVeiculo.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             grp_BuscarVeiculo.ForeColor = SystemColors.HotTrack;
-            grp_BuscarVeiculo.Location = new Point(25, 120);
+            grp_BuscarVeiculo.Location = new Point(29, 18);
             grp_BuscarVeiculo.Name = "grp_BuscarVeiculo";
-            grp_BuscarVeiculo.Size = new Size(839, 96);
+            grp_BuscarVeiculo.Size = new Size(893, 96);
             grp_BuscarVeiculo.TabIndex = 1;
             grp_BuscarVeiculo.TabStop = false;
             grp_BuscarVeiculo.Text = "Buscar Veículo";
@@ -205,13 +120,6 @@
             lbl_PlacaVeiculo.TabIndex = 0;
             lbl_PlacaVeiculo.Text = "Placa do veículo:";
             // 
-            // imgIconeCancelar
-            // 
-            imgIconeCancelar.ColorDepth = ColorDepth.Depth32Bit;
-            imgIconeCancelar.ImageStream = (ImageListStreamer)resources.GetObject("imgIconeCancelar.ImageStream");
-            imgIconeCancelar.TransparentColor = Color.Transparent;
-            imgIconeCancelar.Images.SetKeyName(0, "iconeCancelar.png");
-            // 
             // grp_DadosVeiculo
             // 
             grp_DadosVeiculo.Controls.Add(txt_CorModelo);
@@ -220,7 +128,7 @@
             grp_DadosVeiculo.Controls.Add(lbl_Cliente);
             grp_DadosVeiculo.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             grp_DadosVeiculo.ForeColor = SystemColors.HotTrack;
-            grp_DadosVeiculo.Location = new Point(25, 232);
+            grp_DadosVeiculo.Location = new Point(29, 130);
             grp_DadosVeiculo.Name = "grp_DadosVeiculo";
             grp_DadosVeiculo.Size = new Size(400, 160);
             grp_DadosVeiculo.TabIndex = 1;
@@ -277,7 +185,7 @@
             grp_Movimentacao.Controls.Add(lbl_VagaSelecionada);
             grp_Movimentacao.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             grp_Movimentacao.ForeColor = SystemColors.HotTrack;
-            grp_Movimentacao.Location = new Point(464, 232);
+            grp_Movimentacao.Location = new Point(522, 130);
             grp_Movimentacao.Name = "grp_Movimentacao";
             grp_Movimentacao.Size = new Size(400, 160);
             grp_Movimentacao.TabIndex = 2;
@@ -355,9 +263,9 @@
             panel2.BackColor = Color.DodgerBlue;
             panel2.Controls.Add(panel3);
             panel2.Dock = DockStyle.Bottom;
-            panel2.Location = new Point(0, 417);
+            panel2.Location = new Point(0, 352);
             panel2.Name = "panel2";
-            panel2.Size = new Size(892, 100);
+            panel2.Size = new Size(945, 100);
             panel2.TabIndex = 3;
             // 
             // panel3
@@ -368,7 +276,7 @@
             panel3.Dock = DockStyle.Fill;
             panel3.Location = new Point(0, 0);
             panel3.Name = "panel3";
-            panel3.Size = new Size(892, 100);
+            panel3.Size = new Size(945, 100);
             panel3.TabIndex = 1;
             // 
             // btn_Cancelar
@@ -380,13 +288,20 @@
             btn_Cancelar.ImageAlign = ContentAlignment.MiddleLeft;
             btn_Cancelar.ImageIndex = 0;
             btn_Cancelar.ImageList = imgIconeCancelar;
-            btn_Cancelar.Location = new Point(750, 39);
+            btn_Cancelar.Location = new Point(792, 35);
             btn_Cancelar.Name = "btn_Cancelar";
             btn_Cancelar.Size = new Size(130, 33);
             btn_Cancelar.TabIndex = 3;
             btn_Cancelar.Text = "Cancelar";
             btn_Cancelar.UseVisualStyleBackColor = false;
             btn_Cancelar.Click += btn_Cancelar_Click;
+            // 
+            // imgIconeCancelar
+            // 
+            imgIconeCancelar.ColorDepth = ColorDepth.Depth32Bit;
+            imgIconeCancelar.ImageStream = (ImageListStreamer)resources.GetObject("imgIconeCancelar.ImageStream");
+            imgIconeCancelar.TransparentColor = Color.Transparent;
+            imgIconeCancelar.Images.SetKeyName(0, "iconeCancelar.png");
             // 
             // btn_RegistrarEntrada
             // 
@@ -397,7 +312,7 @@
             btn_RegistrarEntrada.ImageAlign = ContentAlignment.MiddleLeft;
             btn_RegistrarEntrada.ImageIndex = 0;
             btn_RegistrarEntrada.ImageList = imgIconeConfirmar;
-            btn_RegistrarEntrada.Location = new Point(555, 39);
+            btn_RegistrarEntrada.Location = new Point(597, 35);
             btn_RegistrarEntrada.Name = "btn_RegistrarEntrada";
             btn_RegistrarEntrada.Size = new Size(180, 33);
             btn_RegistrarEntrada.TabIndex = 2;
@@ -412,31 +327,17 @@
             imgIconeConfirmar.TransparentColor = Color.Transparent;
             imgIconeConfirmar.Images.SetKeyName(0, "iconeConfirmar.png");
             // 
-            // imageList1
-            // 
-            imageList1.ColorDepth = ColorDepth.Depth32Bit;
-            imageList1.ImageStream = (ImageListStreamer)resources.GetObject("imageList1.ImageStream");
-            imageList1.TransparentColor = Color.Transparent;
-            imageList1.Images.SetKeyName(0, "iconeConfirmar.png");
-            // 
-            // frm_RegistrarEntrada
+            // ctr_RegistrarEntrada
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(892, 517);
             Controls.Add(panel2);
             Controls.Add(grp_DadosVeiculo);
             Controls.Add(grp_Movimentacao);
             Controls.Add(grp_BuscarVeiculo);
-            Controls.Add(pnl_Cabecalho);
-            FormBorderStyle = FormBorderStyle.None;
-            Icon = (Icon)resources.GetObject("$this.Icon");
-            Name = "frm_RegistrarEntrada";
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "UrbanPark - Registrar Entrada";
-            Load += frm_RegistrarEntrada_Load;
-            pnl_Cabecalho.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pic_Logo).EndInit();
+            Name = "ctr_RegistrarEntrada";
+            Size = new Size(945, 452);
+            Load += ctr_RegistrarEntrada_Load;
             grp_BuscarVeiculo.ResumeLayout(false);
             grp_BuscarVeiculo.PerformLayout();
             grp_DadosVeiculo.ResumeLayout(false);
@@ -449,8 +350,6 @@
         }
 
         #endregion
-
-        private Panel pnl_Cabecalho;
         private GroupBox grp_BuscarVeiculo;
         private GroupBox grp_DadosVeiculo;
         private GroupBox grp_Movimentacao;
@@ -458,10 +357,7 @@
         private Panel panel3;
         private Button btn_RegistrarEntrada;
         private Button btn_Cancelar;
-        private PictureBox pic_Logo;
-        private Label lbl_Titulo;
         private Label lbl_PlacaVeiculo;
-        private Label lbl_Subtitulo;
         private Label lbl_Cliente;
         private Label lbl_CorModelo;
         private Label lbl_VagaSelecionada;
@@ -471,15 +367,11 @@
         private Label lblDataEntrada;
         private Label lbl_HoraDeEntrada;
         private DateTimePicker dtp_InfoDtEntrada;
-        private Label label1;
-        private Panel panel4;
-        private Panel panel1;
-        private ImageList imgIconeConfirmar;
-        private ImageList imgIconeCancelar;
         private Button btn_BuscarPorPlaca;
-        private ImageList imageList1;
-        private ImageList imgIconePesquisa;
         private MaskedTextBox msk_Placaveiculo;
         private DateTimePicker dtp_InfoHrEntrada;
+        private ImageList imgIconeCancelar;
+        private ImageList imgIconeConfirmar;
+        private ImageList imgIconePesquisa;
     }
 }

@@ -1,28 +1,39 @@
-using backUrbanPark.Model;
+Ôªøusing backUrbanPark.Model;
 using backUrbanPark.Model.DTO;
 using backUrbanPark.Repository;
-using UrbanParkGerenciamento.Parts;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
 
-namespace UrbanParkGerenciamento
+namespace frmUrbanPark.Parts
 {
-    public partial class frm_RegistrarEntrada : Form
+    public partial class ctr_RegistrarEntrada : ctr_Base
     {
+        public override string Titulo => "Registrar entrada ";
+        public override string Subtitulo => "Inicia a movimenta√ß√£o do ve√≠culo no estacionamento.";
+
         private string _numVaga;
         private int _idvaga;
         private DadosEntradaVeiculo? dadosVeiculo = null;
 
-        public frm_RegistrarEntrada()
+        public ctr_RegistrarEntrada()
         {
             InitializeComponent();
         }
 
-        public frm_RegistrarEntrada(string numVaga, int idvaga) : this()
+        public ctr_RegistrarEntrada(string numVaga, int idvaga) : this()
         {
             this._numVaga = numVaga;
             this._idvaga = idvaga;
         }
 
-        private void frm_RegistrarEntrada_Load(object sender, EventArgs e)
+        private void ctr_RegistrarEntrada_Load(object sender, EventArgs e)
         {
             txt_VagaSelecionada.Text = _numVaga;
             msk_Placaveiculo.Focus();
@@ -40,7 +51,7 @@ namespace UrbanParkGerenciamento
 
             if (dadosVeiculo == null)
             {
-                MessageBox.Show("VeÌculo n„o encontrado", "AtenÁ„o", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                MessageBox.Show("Ve√≠culo n√£o encontrado", "Aten√ß√£o", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 
                 btn_RegistrarEntrada.Enabled = false;
                 msk_Placaveiculo.Clear();
@@ -50,7 +61,7 @@ namespace UrbanParkGerenciamento
                 return;
             }
 
-            MessageBox.Show("VeÌculo encontrado", "AtenÁ„o", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("Ve√≠culo encontrado", "Aten√ß√£o", MessageBoxButtons.OK, MessageBoxIcon.Information);
             btn_RegistrarEntrada.Enabled = true;
             txt_NomeCliente.Text = dadosVeiculo.NomeCliente;
             txt_CorModelo.Text = $"{dadosVeiculo.Modelo} / {dadosVeiculo.Cor}";
@@ -69,7 +80,7 @@ namespace UrbanParkGerenciamento
         {
             if (dadosVeiculo == null)
             {
-                MessageBox.Show("N„o foi possÌvel encontrar o veÌculo");
+                MessageBox.Show("N√£o foi poss√≠vel encontrar o ve√≠culo");
                 return;
             }
 
@@ -86,19 +97,11 @@ namespace UrbanParkGerenciamento
 
             MovimentacaoRepository.RegistrarEntrada(movimentacao);
 
-            MessageBox.Show("Entrada registrada com sucesso!", "AtenÁ„o", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-
-            this.DialogResult = DialogResult.OK;
-            this.Close();
-
-            
+            MessageBox.Show("Entrada registrada com sucesso!", "Aten√ß√£o", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void btn_Cancelar_Click(object sender, EventArgs e)
         {
-            this.DialogResult = DialogResult.Cancel;
-            this.Close();
         }
     }
 }

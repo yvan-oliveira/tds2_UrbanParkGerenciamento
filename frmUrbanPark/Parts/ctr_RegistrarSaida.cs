@@ -1,5 +1,4 @@
-﻿using backUrbanPark.Model;
-using backUrbanPark.Model.DTO;
+﻿using backUrbanPark.Model.DTO;
 using backUrbanPark.Repository;
 using backUrbanPark.Services;
 using System;
@@ -12,37 +11,37 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace frmUrbanPark
+namespace frmUrbanPark.Parts
 {
-    public partial class frm_RegistrarSaida : Form
+    public partial class ctr_RegistrarSaida : ctr_Base 
     {
+        public override string Titulo => "Registrar saída";
+        public override string Subtitulo => "Finaliza a movimentação do veículo";
+
         private string _numVaga;
         private int _idvaga;
         private DadosSaidaVeiculo? dadosSaida = null;
         private decimal valorPagamento = 0;
         DateTime dataHoraSaida;
 
-        public frm_RegistrarSaida()
+        public ctr_RegistrarSaida()
         {
             InitializeComponent();
         }
 
-        public frm_RegistrarSaida(string numVaga, int idvaga) : this()
+        public ctr_RegistrarSaida(string numVaga, int idvaga) : this()
         {
             this._numVaga = numVaga;
             this._idvaga = idvaga;
         }
 
-        private void frm_RegistrarSaida_Load(object sender, EventArgs e)
+        private void ctr_RegistrarSaida_Load(object sender, EventArgs e)
         {
             dadosSaida = SaidaVeiculoRepository.BuscarMovimentacaoAbertaPorIdVaga(_idvaga);
 
             if (dadosSaida == null)
             {
                 MessageBox.Show($"Não foi possível localizar a movimentação aberta para a vaga número{_numVaga}.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-                this.DialogResult = DialogResult.Cancel;
-                this.Close();
 
                 return;
             }
@@ -69,11 +68,9 @@ namespace frmUrbanPark
             AtualizarHoraSaida();
         }
 
-
         private void btn_Cancelar_Click(object sender, EventArgs e)
         {
-            this.DialogResult = DialogResult.Cancel;
-            this.Close();
+
         }
 
         private void AtualizarHoraSaida()
@@ -85,7 +82,7 @@ namespace frmUrbanPark
         private void CalularDiferencaEmHoras(DateTime hInicio, DateTime hFim)
         {
             TimeSpan diferenca = hFim - hInicio;
-            
+
             int qtdHoras = diferenca.Hours;
             int qtdMinutos = diferenca.Minutes;
             int qtdDias = diferenca.Days;
@@ -121,12 +118,11 @@ namespace frmUrbanPark
 
             bool sucesso = SaidaVeiculoRepository.RegistrarSaida(dadosSaida.IdMovimentacao, dataHoraSaida, valorPagamento);
 
-            if (sucesso) 
+            if (sucesso)
             {
                 MessageBox.Show("Saída do veículo registrada com sucesso!", "Sucesso", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-
-            this.DialogResult = DialogResult.OK;
         }
     }
 }
+

@@ -1,6 +1,8 @@
-﻿namespace UrbanParkGerenciamento
+﻿using frmUrbanPark.Parts;
+
+namespace UrbanParkGerenciamento
 {
-    partial class frm_ListVagas
+    partial class ctr_ListarVagas : UserControl 
     {
         /// <summary>
         /// Required designer variable.
@@ -28,9 +30,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frm_ListVagas));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ctr_ListarVagas));
             flw_CardVagas = new FlowLayoutPanel();
-            SuspendLayout();
             // 
             // flw_CardVagas
             // 
@@ -40,19 +41,7 @@
             flw_CardVagas.Padding = new Padding(10);
             flw_CardVagas.Size = new Size(823, 469);
             flw_CardVagas.TabIndex = 0;
-            // 
-            // frm_ListVagas
-            // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(823, 469);
-            Controls.Add(flw_CardVagas);
-            Icon = (Icon)resources.GetObject("$this.Icon");
-            Name = "frm_ListVagas";
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "frm_ListVagas";
-            Load += frm_ListVagas_Load;
-            ResumeLayout(false);
+   
         }
 
         #endregion
